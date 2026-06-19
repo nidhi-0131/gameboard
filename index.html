@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #0a1f3d;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { color: #00bfff; }
+        .game-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .board-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(10, 30px);
+            grid-template-rows: repeat(10, 30px);
+            gap: 2px;
+            background-color: #111;
+            padding: 2px;
+            border: 3px solid #00bfff;
+        }
+        .cell {
+            width: 30px;
+            height: 30px;
+            background-color: #1e90ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid #0a1f3d;
+        }
+        .cell.hit { background-color: #ff4500; }
+        .cell.miss { background-color: #4682b4; }
+        .cell.ship { background-color: #32cd32; }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #00bfff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #1e90ff; }
+        .status {
+            margin: 20px;
+            font-size: 1.2em;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Battleship</h1>
+    <div class="status" id="status">Click "New Game" to start</div>
+    
+    <div>
+        <button id="new-game">New Game</button>
+        <button id="random-place">Random Place Ships</button>
+    </div>
+
+    <div class="game-container">
+        <div class="board-container">
+            <h2>Your Board</h2>
+            <div class="labels" id="player-labels"></div>
+            <div class="board" id="player-board"></div>
+        </div>
+
+        <div class="board-container">
+            <h2>Enemy Board</h2>
+            <div class="labels" id="enemy-labels"></div>
+            <div class="board" id="enemy-board"></div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
